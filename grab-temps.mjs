@@ -9,7 +9,7 @@
 //   <out>/runs/<run>/meta.json   run metadata
 // keeping only the newest --keep runs (default 5).
 //
-//   --site <dir>          also build the static site (runs.json + runs/<run>.csv) from all kept runs
+//   --site <dir>          also build the static site (runs.json, runs/<run>.csv, latest.csv) from all kept runs
 //   --restore-from <url>  if <out> has no runs yet, first download them from that live site
 //   --force               process the current run even if it is unchanged
 // No npm packages needed (Node 18+).
@@ -230,6 +230,7 @@ function buildSite(dir) {
     fs.copyFileSync(path.join(RUNS_DIR, run, 'all.csv'), path.join(dir, 'runs', `${run}.csv`));
     return { run, latest: i === 0, file: `runs/${run}.csv`, ...meta };
   });
+  fs.copyFileSync(path.join(RUNS_DIR, runs[0], 'all.csv'), path.join(dir, 'latest.csv'));
   fs.writeFileSync(path.join(dir, 'runs.json'), JSON.stringify({ latest: runs[0], latest_file: index[0].file, generated_utc: new Date().toISOString(), runs: index }, null, 2));
   log(`site built in ${dir}: ${runs.length} runs (latest ${runs[0]})`);
 }
