@@ -231,13 +231,6 @@ function buildSite(dir) {
     return { run, latest: i === 0, file: `runs/${run}.csv`, ...meta };
   });
   fs.writeFileSync(path.join(dir, 'runs.json'), JSON.stringify({ latest: runs[0], latest_file: index[0].file, generated_utc: new Date().toISOString(), runs: index }, null, 2));
-  fs.writeFileSync(path.join(dir, 'index.html'), `<!DOCTYPE html><html><head><meta charset="utf-8"><title>COSMO 2 m temperature tables</title>
-<style>body{font:15px/1.5 system-ui,sans-serif;max-width:46rem;margin:2rem auto;padding:0 1rem}code{background:#eee;padding:0 .25em}</style></head><body>
-<h1>COSMO 2.8 km — hourly 2 m temperature</h1>
-<p>Read from the IMS COSMO maps on <a href="${index[0].source}">weather1.live</a>. °C in 1 °C bands, ${index[0].grid_step_deg}° grid, UTC times.
-Each CSV has <code>lat,lon</code> then one column per forecast hour. <a href="runs.json"><code>runs.json</code></a> lists the runs.</p>
-<ul>${index.map((r) => `<li><a href="${r.file}">${r.run}</a>${r.latest ? ' (latest)' : ''}</li>`).join('')}</ul>
-<p>Generated ${new Date().toISOString()}.</p></body></html>\n`);
   log(`site built in ${dir}: ${runs.length} runs (latest ${runs[0]})`);
 }
 
