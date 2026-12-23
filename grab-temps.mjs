@@ -265,7 +265,7 @@ async function main() {
   const runDir = path.join(RUNS_DIR, runIso);
   writeAtomic(path.join(runDir, 'all.csv'), csv);
   const meta = {
-    source: `${SITE}/maps/`, model: MODEL, model_name: 'COSMO 2.8 km (Israel Meteorological Service)', variable: '2 m temperature',
+    source: `IMS`, model: MODEL, model_name: 'COSMO 2.8 km (Israel Meteorological Service)', variable: '2 m temperature',
     units: 'degC', precision: '1 degC bands (read from map colours)', run_utc: new Date(runTs * 1000).toISOString(),
     images_rand: cfg.images_rand, frames, bounds, grid_step_deg: STEP, points: lines.length - 1,
     lats: grid.lats.length, lons: grid.lons.length, columns: header, stamp, generated_utc: new Date().toISOString(),
